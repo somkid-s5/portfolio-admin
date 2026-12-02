@@ -1,20 +1,21 @@
-# ⚡ Portfolio Admin Panel
-
-![Project Banner](admin-dashboard.png)
-
 <div align="center">
+
+# SMART — Portfolio Admin
+
+**Content management for the SMART engineering portfolio**
+
+![Portfolio Admin dashboard](admin-dashboard.png)
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.0-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-Database-green?style=for-the-badge&logo=supabase)](https://supabase.com/)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
 </div>
 
 <br />
 
-## 🚀 Overview
+## Overview
 
 **Portfolio Admin Panel** is a modern content management system (CMS) for maintaining your portfolio ecosystem. It gives you one place to manage projects and certifications that power the public portfolio site.
 
@@ -22,19 +23,27 @@
 
 ---
 
-## ✨ Key Features
+## Features
 
-- **🔐 Secure Authentication**: Powered by Supabase Auth for secure login access.
+- **Secure authentication:** Supabase Auth plus a server-side admin authorization guard checking the `public.admin_users` allowlist.
 - **📂 Project Management**: CRUD operations for portfolio projects with rich details, images, and links.
 - **🏆 Certification Tracking**: Manage your professional certifications, including exams, training, and badge images.
 - **🎨 Modern UI/UX**: A beautiful, dark-themed interface built with **Tailwind CSS** and **Shadcn UI**.
 - **📱 Fully Responsive**: Optimized for seamless usage across desktop, tablet, and mobile devices.
-- **⚡ Real-time Updates**: Instant data reflection using Supabase's real-time capabilities.
+- **Content publishing:** Maintain project and certification records used by the public portfolio.
 - **🖼️ Image Management**: Integrated image upload and management via Supabase Storage.
 
 ---
 
-## 🛠️ Tech Stack
+## Product screenshots
+
+| Admin dashboard |
+| :---: |
+| ![Admin dashboard](admin-dashboard.png) |
+
+*Existing dashboard capture; individual project and certification editor screenshots are not included in this repository.*
+
+## Tech stack
 
 This project leverages the latest web technologies to ensure scalability and maintainability:
 
@@ -50,13 +59,13 @@ This project leverages the latest web technologies to ensure scalability and mai
 
 ---
 
-## 🚀 Getting Started
+## Local development
 
 Follow these steps to set up the project locally on your machine.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18 or higher)
+- [Node.js](https://nodejs.org/) (Node.js 22 LTS recommended)
 - [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
 
 ### Installation
@@ -71,9 +80,7 @@ Follow these steps to set up the project locally on your machine.
 2.  **Install dependencies**
 
     ```bash
-    npm install
-    # or
-    yarn install
+    npm ci
     ```
 
 3.  **Configure Environment Variables**
@@ -94,7 +101,7 @@ Follow these steps to set up the project locally on your machine.
 
 ---
 
-## 📂 Project Structure
+## Project structure
 
 A quick look at the top-level files and directories you'll see in this project.
 
@@ -130,13 +137,12 @@ Contributions are what make the open-source community such an amazing place to l
 
 ---
 
-## 📝 License
+## Related repositories
 
-Distributed under the MIT License. See `LICENSE` for more information.
+- [Public portfolio](https://github.com/somkid-s5/portfolio-site)
+- [Engineering documentation](https://github.com/somkid-s5/portfolio-doc)
 
----
-
-## 👤 Author
+## Author
 
 **Smart Somkid Sodsai**
 
