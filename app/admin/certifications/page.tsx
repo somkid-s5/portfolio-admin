@@ -194,7 +194,7 @@ export default function CertificationsPage() {
 
   const usedCategories = useMemo(() => {
     return categories;
-  }, [certs, categories]);
+  }, [categories]);
 
   const filteredCerts = useMemo(() => {
     return certs.filter((c) => {
@@ -217,12 +217,6 @@ export default function CertificationsPage() {
       return true;
     });
   }, [certs, filterType, filterStatus, filterVendor, filterCategory, search]);
-
-  const getCategoryName = (id: string | null) => {
-    if (!id) return "—";
-    const cat = categories.find((c) => c.id === id);
-    return cat?.name ?? "—";
-  };
 
   const handleDeleteClick = (e: React.MouseEvent, id: string) => {
     e.preventDefault();

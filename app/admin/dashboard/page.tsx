@@ -188,7 +188,7 @@ export default function DashboardPage() {
               {loading ? "..." : stats.totalCertsPassed}
             </div>
             <p className="text-xs text-muted-foreground">
-              Exams you've already achieved
+              Exams you&apos;ve already achieved
             </p>
           </CardContent>
         </Card>
