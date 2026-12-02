@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { verifyAdminAccessToken } from "@/lib/adminAuth";
 import { ADMIN_SESSION_COOKIE } from "@/lib/adminSessionCookie";
 
 function buildCookieOptions(maxAge?: number) {
@@ -24,6 +25,16 @@ export async function POST(req: Request) {
       { error: "Missing access token." },
       { status: 400 }
     );
+  }
+
+  const isAuthorizedAdmin = await verifyAdminAccessToken(accessToken);
+  if (!isAuthorizedAdmin) {
+    const response = NextResponse.json(
+      { error: "Forbidden: account is not an authorized administrator." },
+      { status: 403 }
+    );
+    response.cookies.set(ADMIN_SESSION_COOKIE, "", buildCookieOptions(0));
+    return response;
   }
 
   const nowInSeconds = Math.floor(Date.now() / 1000);
