@@ -4,7 +4,7 @@
 
 **Content management for the SMART engineering portfolio**
 
-![Portfolio Admin dashboard](admin-dashboard.png)
+![Portfolio Admin product cover](assets/readme/cover.svg)
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.0-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
