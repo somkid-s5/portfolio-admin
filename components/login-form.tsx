@@ -19,6 +19,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 import { syncAdminSessionCookie } from "@/lib/adminSessionCookie";
+import { isDemoMode } from "@/lib/demo";
 
 // เปลี่ยนจาก 'export function LoginForm' เป็น 'export const LoginForm'
 // และใช้ Arrow Function Syntax
@@ -31,6 +32,26 @@ export const LoginForm = ({
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const demoEnabled = isDemoMode();
+
+  const handleDemoEnter = async () => {
+    setError(null);
+    setLoading(true);
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: "demo@smart-th.com",
+      password: "demo-sandbox-login",
+    });
+    setLoading(false);
+    if (error) {
+      setError(error.message);
+      return;
+    }
+    await syncAdminSessionCookie(
+      data.session?.access_token ?? null,
+      data.session?.expires_at
+    );
+    router.replace("/admin/dashboard");
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,6 +94,24 @@ export const LoginForm = ({
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {demoEnabled && (
+            <div className="mb-5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3.5 space-y-2.5">
+              <p className="text-xs text-emerald-300 font-medium">
+                Sandbox Mode: Try creating, editing &amp; deleting projects safely in your browser.
+              </p>
+              <Button
+                type="button"
+                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white"
+                onClick={handleDemoEnter}
+                disabled={loading}
+              >
+                {loading ? "Entering Sandbox..." : "1-Click Enter Demo Sandbox"}
+              </Button>
+              <p className="text-[11px] text-muted-foreground text-center">
+                Or sign in below with any email &amp; password (6+ chars).
+              </p>
+            </div>
+          )}
           <form onSubmit={handleLogin} className="space-y-4">
             <FieldGroup>
               <Field>

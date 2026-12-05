@@ -13,6 +13,8 @@ import { toast } from "sonner";
 
 import { supabase } from "@/lib/supabaseClient";
 import { syncAdminSessionCookie } from "@/lib/adminSessionCookie";
+import { isDemoMode } from "@/lib/demo";
+import { DemoBanner } from "@/components/demo-banner";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -42,6 +44,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const [checking, setChecking] = useState(true);
+  const demoEnabled = isDemoMode();
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -102,7 +105,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <DemoBanner />
+      <div className="flex-1 flex">
       {/* Sidebar */}
       <aside className="hidden md:flex md:w-64 lg:w-72 flex-col border-r border-sidebar-border bg-sidebar">
         <div className="flex h-16 items-center justify-between px-4 border-b border-sidebar-border">
@@ -125,7 +130,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             variant="outline"
             className="text-[10px] uppercase tracking-wide"
           >
-            Internal
+            {demoEnabled ? "Demo Sandbox" : "Internal"}
           </Badge>
         </div>
 
@@ -161,10 +166,10 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             </Avatar>
             <div className="flex flex-col">
               <span className="text-xs font-medium text-sidebar-foreground">
-                Admin
+                {demoEnabled ? "Demo Visitor" : "Admin"}
               </span>
               <span className="text-[11px] text-muted-foreground">
-                Single user
+                {demoEnabled ? "Browser sandbox" : "Single user"}
               </span>
             </div>
           </div>
@@ -195,13 +200,14 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>Environment:</span>
             <Badge variant="outline" className="text-[10px]">
-              Dev Lab
+              {demoEnabled ? "Demo Sandbox" : "Dev Lab"}
             </Badge>
           </div>
         </header>
 
         {/* Page content */}
         <main className="flex-1 p-4 md:p-6">{children}</main>
+      </div>
       </div>
     </div>
   );

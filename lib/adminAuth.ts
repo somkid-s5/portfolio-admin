@@ -1,3 +1,5 @@
+import { DEMO_SESSION_TOKEN, isServerDemoMode } from "./demo";
+
 interface SupabaseUser {
   id?: string;
   email?: string | null;
@@ -21,6 +23,10 @@ function getAllowedEmails(): Set<string> {
 export async function verifyAdminAccessToken(
   accessToken: string | null | undefined
 ): Promise<boolean> {
+  if (isServerDemoMode() && accessToken === DEMO_SESSION_TOKEN) {
+    return true;
+  }
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
