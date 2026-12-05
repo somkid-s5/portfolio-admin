@@ -25,7 +25,7 @@
 
 ## Features
 
-- **Secure authentication:** Supabase Auth plus a server-side admin authorization guard checking the `public.admin_users` allowlist.
+- **Admin authorization:** The server validates the Supabase access token and then requires either an approved email or a matching `public.admin_users` record; missing or invalid credentials fail closed.
 - **📂 Project Management**: CRUD operations for portfolio projects with rich details, images, and links.
 - **🏆 Certification Tracking**: Manage your professional certifications, including exams, training, and badge images.
 - **🎨 Modern UI/UX**: A beautiful, dark-themed interface built with **Tailwind CSS** and **Shadcn UI**.
@@ -45,7 +45,7 @@
 
 ## Tech stack
 
-This project leverages the latest web technologies to ensure scalability and maintainability:
+The current dependency manifest specifies the following stack:
 
 - **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
@@ -89,6 +89,8 @@ Follow these steps to set up the project locally on your machine.
     ```env
     NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
     NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+    # Optional server-side allowlist; comma-separated approved addresses
+    ADMIN_ALLOWED_EMAILS=
     ```
 
 4.  **Run the development server**
@@ -97,7 +99,14 @@ Follow these steps to set up the project locally on your machine.
     npm run dev
     ```
 
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    Open [http://localhost:3000](http://localhost:3000). Authentication alone does not grant admin access. Configure the allowlist and database policies appropriately.
+
+## Verification
+
+```bash
+npm run lint
+npm run build
+```
 
 ---
 
@@ -125,7 +134,7 @@ A quick look at the top-level files and directories you'll see in this project.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
 
